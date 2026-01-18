@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REWE Self‑Checkout Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">REWE Self‑Checkout</h1>
+  <button id="langToggle">DE</button>
+</header>
+
+<main>
+  <section id="instructions">
+    <h2 id="instructionText">Scan your first item</h2>
+    <button class="primary" onclick="scanItem()">Scan Item</button>
+    <button class="secondary" onclick="openBag()">Add Bag</button>
+    <button class="secondary" onclick="openSearch()">Search Item</button>
+  </section>
+
+  <aside id="cart">
+    <h3>Your Cart</h3>
+    <ul id="cartItems"></ul>
+    <p id="total">Total: €0.00</p>
+    <button onclick="goToCoupons()">Continue</button>
+  </aside>
+</main>
+
+<div class="modal" id="bagModal">
+  <div class="modal-content">
+    <p>Add a bag for €0.25?</p>
+    <button onclick="addBag()">Confirm</button>
+    <button onclick="closeModal('bagModal')">Skip</button>
+  </div>
+</div>
+
+<div class="modal" id="searchModal">
+  <div class="modal-content">
+    <p>Select an item</p>
+    <button onclick="addItem('Apple',0.50)">Apple</button>
+    <button onclick="addItem('Bread Roll',0.35)">Bread Roll</button>
+    <button onclick="closeModal('searchModal')">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="couponModal">
+  <div class="modal-content">
+    <p>Scan coupons or skip</p>
+    <button onclick="goToPayment()">Skip</button>
+  </div>
+</div>
+
+<div class="modal" id="paymentModal">
+  <div class="modal-content">
+    <p>Select payment method</p>
+    <button onclick="confirmPayment()">Card</button>
+    <button onclick="confirmPayment()">Cash</button>
+  </div>
+</div>
+
+<div class="modal" id="confirmModal">
+  <div class="modal-content">
+    <h2>Payment successful</h2>
+    <button onclick="reset()">New Transaction</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
